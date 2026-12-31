@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>For You</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 38%, #1b1220 0, #09090d 42%, #040405 100%);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    .bouquet {
+      position: relative;
+      width: min(100vw, 67.5vh);
+      height: min(177.777vw, 100vh);
+      max-height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 50% 62%, rgba(255, 188, 213, .12), transparent 33%),
+        linear-gradient(#08070a, #050505);
+    }
+    svg { width: 100%; height: 100%; display: block; }
+    .petal { transform-box: fill-box; transform-origin: 50% 100%; animation: breathe 5s ease-in-out infinite alternate; }
+    .petal:nth-child(3n) { animation-delay: -1.7s; }
+    .rose { animation: breathe 7s ease-in-out infinite alternate; transform-origin: 50% 70%; }
+    .butterfly { animation: flutter 4s ease-in-out infinite; transform-origin: center; }
+    .sparkle { animation: glow 3s ease-in-out infinite alternate; }
+    @keyframes breathe { to { transform: scale(1.025) rotate(.8deg); } }
+    @keyframes flutter { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+    @keyframes glow { to { opacity: .35; } }
+  </style>
+</head>
+<body>
+  <main class="bouquet" aria-label="A romantic bouquet of lilies and roses">
+    <svg viewBox="0 0 1080 1920" role="img" aria-label="Pink and white lily and rose bouquet">
+      <defs>
+        <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#ffdce6"/><stop offset=".5" stop-color="#f1a1b8"/><stop offset="1" stop-color="#b45170"/>
+        </linearGradient>
+        <linearGradient id="pink" x1=".2" y1="0" x2=".8" y2="1">
+          <stop stop-color="#fff1f6"/><stop offset=".62" stop-color="#f6a0bd"/><stop offset="1" stop-color="#b72f68"/>
+        </linearGradient>
+        <radialGradient id="cream"><stop stop-color="#fff6df"/><stop offset=".75" stop-color="#f2c4a2"/><stop offset="1" stop-color="#a86a54"/></radialGradient>
+        <radialGradient id="pinkRose"><stop stop-color="#ffd3d8"/><stop offset=".7" stop-color="#ed8e99"/><stop offset="1" stop-color="#9d2e48"/></radialGradient>
+        <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%">
+          <feDropShadow dx="0" dy="18" stdDeviation="14" flood-color="#000" flood-opacity=".7"/>
+        </filter>
+      </defs>
+
+      <ellipse cx="540" cy="1455" rx="390" ry="70" fill="#000" opacity=".45"/>
+
+      <g filter="url(#shadow)">
+        <path d="M205 1505 C265 1210 405 1040 540 1030 C675 1040 815 1210 875 1505 L540 1850 Z" fill="url(#paper)" opacity=".96"/>
+        <path d="M205 1505 C315 1435 420 1285 540 1030 C650 1285 765 1435 875 1505" fill="none" stroke="#a94a68" stroke-width="10" opacity=".58"/>
+        <path d="M540 1030 L540 1785" stroke="#ffe5ed" stroke-width="7" opacity=".52"/>
+      </g>
+
+      <g fill="#1e4a2a" stroke="#80ac74" stroke-width="4">
+        <ellipse cx="270" cy="1160" rx="145" ry="62" transform="rotate(31 270 1160)"/>
+        <ellipse cx="820" cy="1190" rx="150" ry="64" transform="rotate(-28 820 1190)"/>
+        <ellipse cx="350" cy="1375" rx="170" ry="70" transform="rotate(18 350 1375)"/>
+        <ellipse cx="735" cy="1390" rx="165" ry="68" transform="rotate(-18 735 1390)"/>
+        <ellipse cx="540" cy="1280" rx="185" ry="72"/>
+      </g>
+
+      <g class="rose">
+        <g transform="translate(310 1040)">
+          <circle r="126" fill="url(#pinkRose)"/>
+          <path d="M-98-20 C-75-95 20-130 92-48 C24-35 5 55-98-20Z" fill="#ffd1d4"/>
+          <path d="M-75 60 C-30 3 46-15 94 48 C31 34-10 105-75 60Z" fill="#bd4d65"/>
+          <circle r="48" fill="#e98c99"/>
+          <circle r="18" fill="#8d2940"/>
+        </g>
+        <g transform="translate(770 1035)">
+          <circle r="132" fill="url(#cream)"/>
+          <path d="M-100-30 C-55-115 55-105 104-30 C20-20-5 78-100-30Z" fill="#fff3d6"/>
+          <path d="M-76 62 C-20 5 52-5 97 58 C25 40-15 115-76 62Z" fill="#dba57a"/>
+          <circle r="48" fill="#ead09f"/>
+          <circle r="18" fill="#9a704f"/>
+        </g>
+        <g transform="translate(535 1130)">
+          <circle r="118" fill="url(#pinkRose)"/>
+          <path d="M-92-20 C-40-110 66-92 95-18 C25-28-10 75-92-20Z" fill="#f49aa7"/>
+          <circle r="42" fill="#bc4c64"/>
+          <circle r="15" fill="#7d263b"/>
+        </g>
+      </g>
+
+      <g filter="url(#shadow)">
+        <g transform="translate(190 500) rotate(-18)">
+          <g fill="url(#pink)">
+            <ellipse class="petal" cx="-80" cy="-15" rx="92" ry="240" transform="rotate(-50 -80 -15)"/>
+            <ellipse class="petal" cx="95" cy="-15" rx="92" ry="240" transform="rotate(50 95 -15)"/>
+            <ellipse class="petal" cx="-5" cy="-120" rx="100" ry="250" transform="rotate(-5 -5 -120)"/>
+          </g>
+          <g fill="#fff7fb">
+            <ellipse class="petal" cx="-45" cy="10" rx="74" ry="205" transform="rotate(-25 -45 10)"/>
+            <ellipse class="petal" cx="55" cy="10" rx="74" ry="205" transform="rotate(25 55 10)"/>
+          </g>
+          <circle cy="40" r="38" fill="#b9d94c"/>
+          <g stroke="#9f3f16" stroke-width="9">
+            <path d="M0 20 L-50 190"/><path d="M0 20 L50 190"/><path d="M0 20 L0 210"/>
+          </g>
+        </g>
+
+        <g transform="translate(880 510) rotate(18)">
+          <g fill="url(#pink)">
+            <ellipse class="petal" cx="-80" cy="-15" rx="92" ry="240" transform="rotate(-50 -80 -15)"/>
+            <ellipse class="petal" cx="95" cy="-15" rx="92" ry="240" transform="rotate(50 95 -15)"/>
+            <ellipse class="petal" cx="-5" cy="-120" rx="100" ry="250" transform="rotate(-5 -5 -120)"/>
+          </g>
+          <g fill="#fff7fb">
+            <ellipse class="petal" cx="-45" cy="10" rx="74" ry="205" transform="rotate(-25 -45 10)"/>
+            <ellipse class="petal" cx="55" cy="10" rx="74" ry="205" transform="rotate(25 55 10)"/>
+          </g>
+          <circle cy="40" r="38" fill="#b9d94c"/>
+          <g stroke="#9f3f16" stroke-width="9">
+            <path d="M0 20 L-50 190"/><path d="M0 20 L50 190"/><path d="M0 20 L0 210"/>
+          </g>
+        </g>
+
+        <g transform="translate(535 400)">
+          <g fill="url(#pink)">
+            <ellipse class="petal" cx="-100" cy="-10" rx="105" ry="270" transform="rotate(-48 -100 -10)"/>
+            <ellipse class="petal" cx="100" cy="-10" rx="105" ry="270" transform="rotate(48 100 -10)"/>
+            <ellipse class="petal" cx="0" cy="-145" rx="115" ry="285"/>
+          </g>
+          <g fill="#fff5fa">
+            <ellipse class="petal" cx="-55" cy="15" rx="82" ry="225" transform="rotate(-25 -55 15)"/>
+            <ellipse class="petal" cx="55" cy="15" rx="82" ry="225" transform="rotate(25 55 15)"/>
+          </g>
+          <circle cy="48" r="44" fill="#b9d94c"/>
+          <g stroke="#9f3f16" stroke-width="11">
+            <path d="M0 28 L-58 210"/><path d="M0 28 L58 210"/><path d="M0 28 L0 235"/>
+          </g>
+        </g>
+      </g>
+
+      <g transform="translate(735 720)" class="butterfly">
+        <path d="M0 0 C-160-145-225-5-35 55 C-150 125-25 165 0 30Z" fill="#78d4ff" stroke="#1b2a74" stroke-width="6"/>
+        <path d="M0 0 C160-145 225-5 35 55 C150 125 25 165 0 30Z" fill="#58aaf8" stroke="#1b2a74" stroke-width="6"/>
+        <ellipse rx="12" ry="65" fill="#504747"/>
+        <path d="M-5-55 C-35-90-55-90-55-115 M5-55 C35-90 55-90 55-115" fill="none" stroke="#504747" stroke-width="5"/>
+      </g>
+
+      <g fill="#fff" opacity=".8">
+        <circle class="sparkle" cx="720" cy="650" r="5"/><circle class="sparkle" cx="805" cy="590" r="3"/>
+        <circle class="sparkle" cx="350" cy="430" r="4"/><circle class="sparkle" cx="470" cy="650" r="3"/>
+      </g>
+
+      <g transform="translate(540 1690)">
+        <path d="M-170 70 C-110 145 110 145 170 70 C100 110-100 110-170 70Z" fill="#ffece5" stroke="#d69a8d" stroke-width="8"/>
+        <ellipse rx="170" ry="75" fill="none" stroke="#fff" stroke-width="12"/>
+        <path d="M-170 70 Q0 235 170 70" fill="none" stroke="#b67876" stroke-width="11"/>
+      </g>
+    </svg>
+  </main>
+</body>
+</html>
